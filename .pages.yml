@@ -171,135 +171,135 @@ content:
             required: true
 
 
-      # Gallery entries are stored in one JSON array.
-      # Photos and videos share common metadata, while
-      # media-specific fields are validated by Zod.
-      - name: gallery
-        label: Galerie photos et vidéos
-        type: file
-        path: src/data/gallery.json
-        format: json
-        list: true
+  # Gallery entries are stored in one JSON array.
+  # Photos and videos share common metadata, while
+  # media-specific fields are validated by Zod.
+  - name: gallery
+    label: Galerie photos et vidéos
+    type: file
+    path: src/data/gallery.json
+    format: json
+    list: true
 
-        # Prevent accidental removal of the JSON file itself.
-        # Individual gallery entries remain editable.
-        operations:
-          create: false
-          delete: false
+    # Prevent accidental removal of the JSON file itself.
+    # Individual gallery entries remain editable.
+    operations:
+      create: false
+      delete: false
 
+    fields:
+      # Pages CMS generates a stable identifier.
+      - name: id
+        label: Identifiant
+        type: uuid
+        required: true
+
+      - name: type
+        label: Type de média
+        type: select
+        required: true
+        default: photo
+        options:
+          values:
+            - value: photo
+              label: Photo
+            - value: video
+              label: Vidéo YouTube
+
+      - name: category
+        label: Catégorie
+        type: select
+        required: true
+        default: puppy
+        options:
+          values:
+            - value: puppy
+              label: Chiot
+            - value: mother
+              label: Maman
+            - value: father
+              label: Papa
+
+      # Only select this for entries categorized as puppies.
+      - name: puppyPeriod
+        label: Période du chiot
+        type: select
+        description: "Chiots seulement : laisser vide pour les parents."
+        options:
+          values:
+            - value: current
+              label: Chiot actuel
+            - value: former
+              label: Ancien chiot
+
+      # Both translations are required for all entries.
+      - name: title
+        label: Titre de la publication
+        type: object
+        required: true
         fields:
-          # Pages CMS generates a stable identifier.
-          - name: id
-            label: Identifiant
-            type: uuid
-            required: true
-
-          - name: type
-            label: Type de média
-            type: select
-            required: true
-            default: photo
-            options:
-              values:
-                - value: photo
-                  label: Photo
-                - value: video
-                  label: Vidéo YouTube
-
-          - name: category
-            label: Catégorie
-            type: select
-            required: true
-            default: puppy
-            options:
-              values:
-                - value: puppy
-                  label: Chiot
-                - value: mother
-                  label: Maman
-                - value: father
-                  label: Papa
-
-          # Only select this for entries categorized as puppies.
-          - name: puppyPeriod
-            label: Période du chiot
-            type: select
-            description: "Chiots seulement : laisser vide pour les parents."
-            options:
-              values:
-                - value: current
-                  label: Chiot actuel
-                - value: former
-                  label: Ancien chiot
-
-          # Both translations are required for all entries.
-          - name: title
-            label: Titre de la publication
-            type: object
-            required: true
-            fields:
-              - name: fr
-                label: Titre français
-                type: string
-                required: true
-
-              - name: en
-                label: English title
-                type: string
-                required: true
-
-          - name: description
-            label: Description de la publication
-            type: object
-            fields:
-              - name: fr
-                label: Description française
-                type: text
-
-              - name: en
-                label: English description
-                type: text
-
-          # Used only when Type de média is Photo.
-          - name: image
-            label: Photographie
-            type: image
-            description: "Pour les photos seulement."
-            options:
-              media: gallery
-              extensions: [ jpg, jpeg, png, webp, avif ]
-
-          - name: alt
-            label: Description accessible de la photographie
-            type: object
-            description: "Pour les photos : décrire ce qui est visible."
-            fields:
-              - name: fr
-                label: Texte alternatif français
-                type: string
-
-              - name: en
-                label: English alternative text
-                type: string
-
-          # Used only when Type de média is Vidéo YouTube.
-          - name: videoUrl
-            label: Lien de la vidéo YouTube
+          - name: fr
+            label: Titre français
             type: string
-            description: "Pour les vidéos seulement. Coller le lien HTTPS."
-
-          # Entries are hidden from the website by default.
-          - name: published
-            label: Afficher dans la galerie
-            type: boolean
             required: true
-            default: false
 
-          - name: order
-            label: Ordre d'affichage
-            type: number
+          - name: en
+            label: English title
+            type: string
             required: true
-            default: 0
-            options:
-              min: 0
-            description: "0 apparaît avant 1, puis 2, etc."
+
+      - name: description
+        label: Description de la publication
+        type: object
+        fields:
+          - name: fr
+            label: Description française
+            type: text
+
+          - name: en
+            label: English description
+            type: text
+
+      # Used only when Type de média is Photo.
+      - name: image
+        label: Photographie
+        type: image
+        description: "Pour les photos seulement."
+        options:
+          media: gallery
+          extensions: [ jpg, jpeg, png, webp, avif ]
+
+      - name: alt
+        label: Description accessible de la photographie
+        type: object
+        description: "Pour les photos : décrire ce qui est visible."
+        fields:
+          - name: fr
+            label: Texte alternatif français
+            type: string
+
+          - name: en
+            label: English alternative text
+            type: string
+
+      # Used only when Type de média is Vidéo YouTube.
+      - name: videoUrl
+        label: Lien de la vidéo YouTube
+        type: string
+        description: "Pour les vidéos seulement. Coller le lien HTTPS."
+
+      # Entries are hidden from the website by default.
+      - name: published
+        label: Afficher dans la galerie
+        type: boolean
+        required: true
+        default: false
+
+      - name: order
+        label: Ordre d'affichage
+        type: number
+        required: true
+        default: 0
+        options:
+          min: 0
+        description: "0 apparaît avant 1, puis 2, etc."
