@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "e89e7759-0480-4ae0-879b-3c907bc46ab2",
+    "type": "video",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "video fr",
+      "en": "video en"
+    },
+    "description": {
+      "fr": "desc fr",
+      "en": "desc en"
+    },
+    "alt": {
+      "fr": "alt fr",
+      "en": "alt en"
+    },
+    "videoUrl": "https://www.youtube.com/watch?v=p_zPoTaFS2Y",
+    "published": true,
+    "order": 0
+  }
+]
