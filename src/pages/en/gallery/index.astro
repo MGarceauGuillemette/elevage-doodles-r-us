@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GalleryGrid from "../../../components/gallery/GalleryGrid.astro";
+
+/**
+ * English gallery page.
+ *
+ * Reuses exactly the same media and interactions as
+ * the French page, but renders localized text.
+ */
+const title = "Photo and Video Gallery";
+const description =
+    "Explore photos and videos of our Goldendoodles, " +
+    "including current and former puppies and their parents.";
+---
+
+<BaseLayout
+        title={title}
+        description={description}
+        lang="en"
+>
+    <main id="main-content">
+        <GalleryGrid lang="en" fullPage />
+    </main>
+</BaseLayout>

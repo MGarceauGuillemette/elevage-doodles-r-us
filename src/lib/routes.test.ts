@@ -59,4 +59,34 @@ describe("Bilingual route utilities", () => {
     it("returns null for unknown paths", () => {
         expect(getPageFromPath("/fr/unknown/")).toBeNull();
     });
+
+    it("uses localized gallery page names", () => {
+        expect(getPageUrl("gallery", "fr")).toBe(
+            "/fr/galerie/",
+        );
+
+        expect(getPageUrl("gallery", "en")).toBe(
+            "/en/gallery/",
+        );
+    });
+
+    it("recognizes gallery pages in both languages", () => {
+        expect(getPageFromPath("/fr/galerie/")).toBe(
+            "gallery",
+        );
+
+        expect(getPageFromPath("/en/gallery/")).toBe(
+            "gallery",
+        );
+    });
+
+    it("recognizes gallery paths without trailing slashes", () => {
+        expect(getPageFromPath("/fr/galerie")).toBe(
+            "gallery",
+        );
+
+        expect(getPageFromPath("/en/gallery")).toBe(
+            "gallery",
+        );
+    });
 });

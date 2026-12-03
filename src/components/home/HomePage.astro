@@ -10,7 +10,7 @@ import HeroImage from "./HeroImage.astro";
 import { about } from "../../data/about";
 import { getPageUrl } from "../../lib/routes";
 
-import GalleryGrid from "../gallery/GalleryGrid.astro";
+import GalleryPreview from "./GalleryPreview.astro";
 
 /**
  * Shared, responsive homepage.
@@ -243,9 +243,11 @@ const t = homeContent[lang];
     <PuppyPreview lang={lang} />
 
 
-    <!-- Temporary gallery preview for Milestone 13A.1 Step 3.
-     Dedicated gallery routes will be added in Step 4. -->
-    <GalleryGrid lang={lang} />
+    <!--
+      Compact gallery preview.
+      The complete interactive gallery has its own page.
+    -->
+    <GalleryPreview lang={lang} />
 
     <!--
   Shared bilingual contact section.

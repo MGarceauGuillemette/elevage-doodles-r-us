@@ -14,11 +14,24 @@ import { validateGallery } from "../../lib/validation/gallerySchema";
  * Filtering, photo enlargement and video playback are
  * progressive enhancements handled by the script below.
  */
+
+/**
+ * fullPage controls the gallery's heading level.
+ *
+ * A standalone gallery page uses h1, while an embedded
+ * gallery section uses h2 beneath the page's main title.
+ */
 interface Props {
     lang: SiteLanguage;
+    fullPage?: boolean;
 }
 
-const { lang } = Astro.props;
+const {
+    lang,
+    fullPage = false,
+} = Astro.props;
+
+const Heading = fullPage ? "h1" : "h2";
 
 const items = getVisibleGalleryItems(validateGallery(galleryData));
 
@@ -101,13 +114,17 @@ const categoryLabels = {
                 {t.eyebrow}
             </p>
 
-            <h2
+            <!--
+              Use a single h1 on standalone gallery pages.
+              Retain h2 when the gallery is embedded elsewhere.
+            -->
+            <Heading
                     id="gallery-heading"
                     class="mt-4 font-heading text-4xl
-               font-bold text-espresso sm:text-5xl"
+         font-bold text-espresso sm:text-5xl"
             >
                 {t.heading}
-            </h2>
+            </Heading>
 
             <div
                     class="my-6 flex items-center justify-center

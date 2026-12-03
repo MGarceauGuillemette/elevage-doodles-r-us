@@ -10,7 +10,12 @@ import type { SiteLanguage } from "../i18n/home";
  * and makes language switching easier to maintain.
  */
 
-export type PageId = "home" | "puppies" | "about" | "contact";
+export type PageId =
+    | "home"
+    | "puppies"
+    | "about"
+    | "gallery"
+    | "contact";
 
 export const routes: Record<
     PageId,
@@ -29,6 +34,11 @@ export const routes: Record<
     about: {
         fr: "/fr/a-propos/",
         en: "/en/about/",
+    },
+
+    gallery: {
+        fr: "/fr/galerie/",
+        en: "/en/gallery/",
     },
 
     contact: {
