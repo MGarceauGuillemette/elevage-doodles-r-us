@@ -116,15 +116,6 @@ describe("Gallery validation", () => {
         expect(() => validateGallery([invalid])).toThrow();
     });
 
-    it("rejects puppyPeriod on parent dogs", () => {
-        const invalid = {
-            ...validVideo,
-            puppyPeriod: "former",
-        };
-
-        expect(() => validateGallery([invalid])).toThrow();
-    });
-
     it("rejects negative display order", () => {
         const invalid = {
             ...validPhoto,
@@ -208,24 +199,20 @@ describe("YouTube URL validation", () => {
         expect(result[0]).not.toHaveProperty("videoUrl");
     });
 
-    it("rejects meaningful photo fields on a video", () => {
-        const invalidVideo = {
+    it("removes stale photo fields from videos", () => {
+        const cmsVideo = {
             ...validVideo,
+            image: "/images/gallery/previous-photo.webp",
             alt: {
-                fr: "Description inattendue",
-                en: "Unexpected description",
+                fr: "Ancienne description",
+                en: "Previous description",
             },
         };
 
-        expect(() => validateGallery([invalidVideo])).toThrow();
-    });
+        const result = validateGallery([cmsVideo]);
 
-    it("rejects a puppy period assigned to a parent dog", () => {
-        const invalidParent = {
-            ...validVideo,
-            puppyPeriod: "former",
-        };
-
-        expect(() => validateGallery([invalidParent])).toThrow();
+        expect(result[0].type).toBe("video");
+        expect(result[0]).not.toHaveProperty("image");
+        expect(result[0]).not.toHaveProperty("alt");
     });
 });

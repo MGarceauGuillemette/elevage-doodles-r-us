@@ -151,15 +151,17 @@ export const gallerySchema = z
     });
 
 /**
- * Normalize optional fields saved by Pages CMS.
+ * Normalize gallery data produced by Pages CMS.
  *
- * Pages CMS uses one form for photos and videos, so
- * unused inputs may be serialized as empty strings,
- * null values, or empty localized objects.
+ * The CMS uses a shared editing form for photos and
+ * videos. Consequently, it may preserve fields that
+ * do not belong to the currently selected media type.
  *
- * Only empty, inapplicable fields are removed.
- * Meaningful invalid data remains subject to strict
- * Zod validation and causes the build to fail.
+ * We remove fields based on the selected type and
+ * category rather than their values.
+ *
+ * Required fields for the selected type are NOT removed
+ * or repaired. Zod still validates them strictly.
  */
 function normalizeGalleryItem(value: unknown): unknown {
     if (
@@ -170,65 +172,70 @@ function normalizeGalleryItem(value: unknown): unknown {
         return value;
     }
 
+    // Work on a copy to avoid mutating CMS source data.
     const item: Record<string, unknown> = { ...value };
 
-    const isEmpty = (field: unknown): boolean => {
-        if (field === undefined || field === null || field === "") {
-            return true;
-        }
+    /**
+     * Optional descriptions may be saved as empty
+     * localized objects, empty strings, or null.
+     *
+     * We normalize only completely empty descriptions.
+     */
+    const description = item.description;
 
-        if (
-            typeof field === "object" &&
-            !Array.isArray(field) &&
-            field !== null
-        ) {
-            return Object.values(field).every(
-                (part) =>
-                    part === undefined ||
-                    part === null ||
-                    part === "",
-            );
-        }
-
-        return false;
-    };
-
-    // Description is optional for every gallery entry.
-    if (isEmpty(item.description)) {
+    if (
+        description === null ||
+        description === undefined ||
+        description === "" ||
+        (
+            typeof description === "object" &&
+            !Array.isArray(description) &&
+            Object.values(description).every(
+                (value) =>
+                    value === null ||
+                    value === undefined ||
+                    (typeof value === "string" &&
+                        value.trim() === ""),
+            )
+        )
+    ) {
         delete item.description;
     }
 
-    /*
-     * Parent dogs must not have a puppy period.
-     * Remove only an empty value; a meaningful value
-     * is still rejected by the gallery schema.
+    /**
+     * Only puppy entries can have a puppyPeriod.
+     *
+     * CMS forms may retain a previous selection after
+     * the owner changes the category to mother or father.
+     * Discard that inapplicable selection.
      */
-    if (
-        item.category !== "puppy" &&
-        isEmpty(item.puppyPeriod)
+    if (item.category !== "puppy") {
+        delete item.puppyPeriod;
+    } else if (
+        item.puppyPeriod === null ||
+        item.puppyPeriod === undefined ||
+        item.puppyPeriod === ""
     ) {
         delete item.puppyPeriod;
     }
 
+    /**
+     * Remove fields belonging to the other media type.
+     *
+     * A video requires videoUrl, but does not use image
+     * or alt. A photo requires image and alt, but does
+     * not use videoUrl.
+     *
+     * This also handles stale values preserved by the CMS
+     * when switching between Photo and Video.
+     */
     if (item.type === "video") {
-        /*
-         * Empty photo fields are normal when the owner
-         * selects "Vidéo YouTube" in Pages CMS.
-         */
-        if (isEmpty(item.image)) {
-            delete item.image;
-        }
-
-        if (isEmpty(item.alt)) {
-            delete item.alt;
-        }
+        delete item.image;
+        delete item.alt;
     }
 
     if (item.type === "photo") {
-        // Empty video URLs are normal for photographs.
-        if (isEmpty(item.videoUrl)) {
-            delete item.videoUrl;
-        }
+        delete item.videoUrl;
     }
 
     return item;
