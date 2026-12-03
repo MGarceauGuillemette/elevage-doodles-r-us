@@ -1,0 +1,550 @@
+---
+import galleryData from "../../data/gallery.json";
+
+import type { SiteLanguage } from "../../i18n/home";
+import { getVisibleGalleryItems, getYouTubeVideoId } from "../../lib/gallery";
+import { validateGallery } from "../../lib/validation/gallerySchema";
+
+/**
+ * Bilingual rustic gallery.
+ *
+ * Pages CMS owns the content; Zod validates it before
+ * Astro builds the static website.
+ *
+ * Filtering, photo enlargement and video playback are
+ * progressive enhancements handled by the script below.
+ */
+interface Props {
+    lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+
+const items = getVisibleGalleryItems(validateGallery(galleryData));
+
+const labels = {
+    fr: {
+        eyebrow: "Nos souvenirs à quatre pattes",
+        heading: "Galerie photos et vidéos",
+        description:
+            "Découvrez de beaux moments avec nos chiots " +
+            "et leurs parents.",
+        all: "Tout",
+        puppies: "Chiots",
+        mothers: "Mamans",
+        fathers: "Papas",
+        videos: "Vidéos",
+        photo: "Photo",
+        video: "Vidéo",
+        current: "Chiot actuel",
+        former: "Ancien chiot",
+        viewPhoto: "Agrandir la photo",
+        playVideo: "Lire la vidéo",
+        close: "Fermer",
+        emptyTitle: "De beaux souvenirs à venir",
+        emptyDescription:
+            "Notre galerie sera bientôt remplie de photos " +
+            "et de vidéos de nos Goldendoodles.",
+        noResults: "Aucun contenu dans cette catégorie.",
+    },
+    en: {
+        eyebrow: "Our four-legged memories",
+        heading: "Photo and video gallery",
+        description:
+            "Discover special moments with our puppies " +
+            "and their parents.",
+        all: "All",
+        puppies: "Puppies",
+        mothers: "Mothers",
+        fathers: "Fathers",
+        videos: "Videos",
+        photo: "Photo",
+        video: "Video",
+        current: "Current puppy",
+        former: "Former puppy",
+        viewPhoto: "Enlarge photo",
+        playVideo: "Play video",
+        close: "Close",
+        emptyTitle: "Beautiful memories coming soon",
+        emptyDescription:
+            "Our gallery will soon feature photos " +
+            "and videos of our Goldendoodles.",
+        noResults: "No content in this category.",
+    },
+} as const;
+
+const t = labels[lang];
+
+const filters = [
+    { value: "all", label: t.all },
+    { value: "puppy", label: t.puppies },
+    { value: "mother", label: t.mothers },
+    { value: "father", label: t.fathers },
+    { value: "video", label: t.videos },
+];
+
+const categoryLabels = {
+    puppy: t.puppies,
+    mother: t.mothers,
+    father: t.fathers,
+};
+---
+
+<section
+        data-gallery-root
+        aria-labelledby="gallery-heading"
+        class="bg-cream px-5 py-16 sm:px-6 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+            <p class="font-bold tracking-wide text-wood">
+                {t.eyebrow}
+            </p>
+
+            <h2
+                    id="gallery-heading"
+                    class="mt-4 font-heading text-4xl
+               font-bold text-espresso sm:text-5xl"
+            >
+                {t.heading}
+            </h2>
+
+            <div
+                    class="my-6 flex items-center justify-center
+               gap-4 text-wood"
+                    aria-hidden="true"
+            >
+                <span class="h-px w-14 bg-wood/40"></span>
+                ♡
+                <span class="h-px w-14 bg-wood/40"></span>
+            </div>
+
+            <p class="text-lg leading-relaxed text-muted">
+                {t.description}
+            </p>
+        </div>
+
+        {
+            items.length === 0 ? (
+                    <div
+                            class="mx-auto mt-12 max-w-2xl border border-wood/25
+                 bg-kraft p-3 shadow-rustic"
+                    >
+                        <div
+                                class="border border-wood/20 bg-linen
+                   px-6 py-12 text-center"
+                        >
+            <span aria-hidden="true" class="text-5xl">
+              🐾
+            </span>
+
+                            <h3
+                                    class="mt-5 font-heading text-2xl
+                     font-bold text-espresso"
+                            >
+                                {t.emptyTitle}
+                            </h3>
+
+                            <p class="mt-4 text-muted">
+                                {t.emptyDescription}
+                            </p>
+                        </div>
+                    </div>
+            ) : (
+                    <>
+                        <!--
+                          Native buttons remain accessible by keyboard.
+                          JavaScript updates aria-pressed alongside
+                          each filter's selected state.
+                        -->
+                        <div
+                                role="group"
+                                aria-label={lang === "fr"
+                                    ? "Filtrer la galerie"
+                                    : "Filter gallery"}
+                                class="mt-10 flex flex-wrap
+                   justify-center gap-3"
+                        >
+                            {filters.map((filter) => (
+                                    <button
+                                            type="button"
+                                            data-gallery-filter={filter.value}
+                                            aria-pressed={filter.value === "all"}
+                                            class:list={[
+                                                "min-h-11 rounded-xl border px-5 py-2",
+                                                "font-bold transition-colors",
+                                                "focus-visible:outline-2",
+                                                "focus-visible:outline-offset-2",
+                                                "aria-pressed:bg-wood",
+                                                "aria-pressed:text-white",
+                                                "aria-pressed:border-wood",
+                                                "aria-pressed:focus-visible:outline-forest",
+                                                "border-wood/40 bg-linen text-espresso",
+                                                "hover:bg-kraft",
+                                            ]}
+                                    >
+                                        {filter.label}
+                                    </button>
+                            ))}
+                        </div>
+
+                        <p
+                                data-gallery-no-results
+                                class="mt-10 hidden text-center font-semibold
+                   text-muted"
+                                aria-live="polite"
+                        >
+                            {t.noResults}
+                        </p>
+
+                        <!--
+                          Each card carries data attributes used
+                          by the filter script.
+                        -->
+                        <div
+                                data-gallery-grid
+                                class="mt-12 grid items-start gap-8
+                   sm:grid-cols-2 lg:grid-cols-3"
+                        >
+                            {items.map((item) => (
+                                    <article
+                                            data-gallery-item
+                                            data-category={item.category}
+                                            data-type={item.type}
+                                            class="flex h-full flex-col border
+                       border-wood/25 bg-kraft
+                       p-3 shadow-rustic sm:p-4"
+                                    >
+                                        <div class="border border-wood/20 bg-linen p-2">
+                                            {item.type === "photo" ? (
+                                                /*
+                                                 * Opening the photo uses a native
+                                                 * button, not a clickable <div>.
+                                                 */
+                                                    <button
+                                                            type="button"
+                                                            data-gallery-photo
+                                                            data-image-src={item.image}
+                                                            data-image-alt={item.alt[lang]}
+                                                            data-photo-title={item.title[lang]}
+                                                            aria-label={`${t.viewPhoto}: ${item.title[lang]}`}
+                                                            class="block w-full cursor-zoom-in
+                             overflow-hidden bg-peach"
+                                                    >
+                                                        <img
+                                                                src={item.image}
+                                                                alt={item.alt[lang]}
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                width="600"
+                                                                height="750"
+                                                                class="aspect-[4/5] w-full object-cover
+                               transition-transform duration-200
+                               motion-safe:hover:scale-[1.02]"
+                                                        />
+                                                    </button>
+                                            ) : (
+                                                /*
+                                                 * Only show a button initially.
+                                                 * The iframe is created after a visitor
+                                                 * explicitly requests playback.
+                                                 */
+                                                    <div class="bg-espresso">
+                                                        <button
+                                                                type="button"
+                                                                data-gallery-play
+                                                                data-video-id={
+                                                                    getYouTubeVideoId(item.videoUrl)
+                                                                }
+                                                                data-video-title={item.title[lang]}
+                                                                aria-label={`${t.playVideo}: ${item.title[lang]}`}
+                                                                class="flex aspect-video w-full
+                               items-center justify-center
+                               gap-3 bg-forest px-5
+                               text-center font-bold text-white
+                               transition-colors hover:bg-espresso"
+                                                        >
+                        <span aria-hidden="true" class="text-3xl">
+                          ▶
+                        </span>
+                                                            <span>{t.playVideo}</span>
+                                                        </button>
+
+                                                        <div
+                                                                data-gallery-player
+                                                                class="hidden aspect-video w-full"
+                                                        ></div>
+                                                    </div>
+                                            )}
+                                        </div>
+
+                                        <div class="flex flex-1 flex-col px-3 py-5">
+                                            <div
+                                                    class="flex flex-wrap items-center gap-2
+                           text-sm font-bold text-wood"
+                                            >
+                                                <span>{categoryLabels[item.category]}</span>
+
+                                                <span aria-hidden="true">•</span>
+
+                                                <span>
+                      {item.type === "photo" ? t.photo : t.video}
+                    </span>
+
+                                                {item.category === "puppy" && item.puppyPeriod && (
+                                                        <>
+                                                            <span aria-hidden="true">•</span>
+                                                            <span>
+                          {item.puppyPeriod === "current"
+                              ? t.current
+                              : t.former}
+                        </span>
+                                                        </>
+                                                )}
+                                            </div>
+
+                                            <h3
+                                                    class="mt-3 font-heading text-2xl
+                           font-bold text-espresso"
+                                            >
+                                                {item.title[lang]}
+                                            </h3>
+
+                                            {item.description?.[lang] && (
+                                                    <p
+                                                            class="mt-3 whitespace-pre-line
+                             leading-relaxed text-muted"
+                                                    >
+                                                        {item.description[lang]}
+                                                    </p>
+                                            )}
+                                        </div>
+                                    </article>
+                            ))}
+                        </div>
+                    </>
+            )
+        }
+    </div>
+
+    <!--
+      One shared modal for all photographs.
+      The native dialog provides modal focus management
+      and Escape-key dismissal.
+    -->
+    <dialog
+            data-gallery-dialog
+            aria-labelledby="gallery-dialog-title"
+            class="m-auto max-h-[90vh] w-[min(94vw,64rem)]
+           max-w-none border border-wood/30
+           bg-linen p-4 text-espresso shadow-2xl
+           backdrop:bg-espresso/80 sm:p-6"
+    >
+        <div class="mb-4 flex items-center justify-between gap-4">
+            <h2
+                    id="gallery-dialog-title"
+                    data-gallery-dialog-title
+                    class="font-heading text-xl font-bold
+               sm:text-2xl"
+            ></h2>
+
+            <button
+                    type="button"
+                    data-gallery-close
+                    class="min-h-11 rounded-lg border border-wood/40
+               bg-kraft px-4 font-bold text-espresso
+               hover:bg-cream"
+            >
+                {t.close} ×
+            </button>
+        </div>
+
+        <img
+                data-gallery-dialog-image
+                alt=""
+                class="mx-auto max-h-[72vh] max-w-full object-contain"
+        />
+    </dialog>
+</section>
+
+<script>
+    /**
+     * Initialize each gallery instance independently.
+     *
+     * Astro bundles this script once, even when the gallery
+     * component is used multiple times on a page.
+     */
+    document.querySelectorAll<HTMLElement>(
+        "[data-gallery-root]",
+    ).forEach((root) => {
+        const filters = root.querySelectorAll<HTMLButtonElement>(
+            "[data-gallery-filter]",
+        );
+
+        const cards = root.querySelectorAll<HTMLElement>(
+            "[data-gallery-item]",
+        );
+
+        const noResults = root.querySelector<HTMLElement>(
+            "[data-gallery-no-results]",
+        );
+
+        const dialog = root.querySelector<HTMLDialogElement>(
+            "[data-gallery-dialog]",
+        );
+
+        const dialogImage = root.querySelector<HTMLImageElement>(
+            "[data-gallery-dialog-image]",
+        );
+
+        const dialogTitle = root.querySelector<HTMLElement>(
+            "[data-gallery-dialog-title]",
+        );
+
+        const closeButton = root.querySelector<HTMLButtonElement>(
+            "[data-gallery-close]",
+        );
+
+        let lastPhotoTrigger: HTMLButtonElement | null = null;
+
+        /**
+         * Stop playing a video when its card is filtered away.
+         * Removing the iframe releases the active player.
+         */
+        function resetVideo(card: HTMLElement): void {
+            const player = card.querySelector<HTMLElement>(
+                "[data-gallery-player]",
+            );
+
+            const playButton = card.querySelector<HTMLButtonElement>(
+                "[data-gallery-play]",
+            );
+
+            if (!player || !playButton) return;
+
+            player.replaceChildren();
+            player.classList.add("hidden");
+            playButton.classList.remove("hidden");
+        }
+
+        // Filter photo and video cards without a page reload.
+        filters.forEach((button) => {
+            button.addEventListener("click", () => {
+                const selected = button.dataset.galleryFilter;
+                let visibleCount = 0;
+
+                filters.forEach((filter) => {
+                    filter.setAttribute(
+                        "aria-pressed",
+                        String(filter === button),
+                    );
+                });
+
+                cards.forEach((card) => {
+                    const matches =
+                        selected === "all" ||
+                        card.dataset.category === selected ||
+                        (selected === "video" &&
+                            card.dataset.type === "video");
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    } else {
+                        resetVideo(card);
+                    }
+                });
+
+                if (noResults) {
+                    noResults.classList.toggle(
+                        "hidden",
+                        visibleCount !== 0,
+                    );
+                }
+            });
+        });
+
+        // Open photographs in the native accessible dialog.
+        root.querySelectorAll<HTMLButtonElement>(
+            "[data-gallery-photo]",
+        ).forEach((button) => {
+            button.addEventListener("click", () => {
+                if (!dialog || !dialogImage || !dialogTitle) return;
+
+                const src = button.dataset.imageSrc;
+                if (!src) return;
+
+                lastPhotoTrigger = button;
+                dialogImage.src = src;
+                dialogImage.alt = button.dataset.imageAlt ?? "";
+                dialogTitle.textContent =
+                    button.dataset.photoTitle ?? "";
+
+                dialog.showModal();
+                closeButton?.focus();
+            });
+        });
+
+        closeButton?.addEventListener("click", () => {
+            dialog?.close();
+        });
+
+        dialog?.addEventListener("close", () => {
+            dialogImage?.removeAttribute("src");
+            lastPhotoTrigger?.focus();
+        });
+
+        /**
+         * YouTube is loaded only on a deliberate click.
+         *
+         * Privacy-enhanced mode reduces initial tracking,
+         * though playing a video still contacts YouTube.
+         */
+        root.querySelectorAll<HTMLButtonElement>(
+            "[data-gallery-play]",
+        ).forEach((button) => {
+            button.addEventListener("click", () => {
+                const videoId = button.dataset.videoId;
+
+                const player = button.parentElement?.querySelector<
+                    HTMLElement
+                >("[data-gallery-player]");
+
+                if (!videoId || !player) return;
+
+                const iframe = document.createElement("iframe");
+
+                iframe.src =
+                    `https://www.youtube-nocookie.com/embed/${videoId}` +
+                    "?autoplay=1";
+
+                iframe.title = button.dataset.videoTitle ?? "Video";
+                iframe.loading = "lazy";
+                iframe.allow =
+                    "accelerometer; autoplay; encrypted-media; " +
+                    "gyroscope; picture-in-picture; web-share";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                iframe.className = "h-full w-full border-0";
+
+                player.replaceChildren(iframe);
+                player.classList.remove("hidden");
+                button.classList.add("hidden");
+            });
+        });
+    });
+</script>
+
+<style>
+    /*
+     * Explicitly hide filtered cards.
+     *
+     * This overrides the card's Tailwind display utilities
+     * so hidden items are removed from both the layout
+     * and keyboard navigation.
+     */
+    [data-gallery-item][hidden] {
+        display: none;
+    }
+</style>

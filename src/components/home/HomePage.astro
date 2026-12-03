@@ -10,6 +10,8 @@ import HeroImage from "./HeroImage.astro";
 import { about } from "../../data/about";
 import { getPageUrl } from "../../lib/routes";
 
+import GalleryGrid from "../gallery/GalleryGrid.astro";
+
 /**
  * Shared, responsive homepage.
  *
@@ -239,6 +241,11 @@ const t = homeContent[lang];
         Puppy records will eventually be managed through Pages CMS.
     -->
     <PuppyPreview lang={lang} />
+
+
+    <!-- Temporary gallery preview for Milestone 13A.1 Step 3.
+     Dedicated gallery routes will be added in Step 4. -->
+    <GalleryGrid lang={lang} />
 
     <!--
   Shared bilingual contact section.

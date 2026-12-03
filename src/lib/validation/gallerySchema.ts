@@ -151,11 +151,100 @@ export const gallerySchema = z
     });
 
 /**
- * Parse CMS-managed data before rendering.
+ * Normalize optional fields saved by Pages CMS.
  *
- * Zod provides runtime protection while GalleryItem
- * supplies the TypeScript contract for Astro components.
+ * Pages CMS uses one form for photos and videos, so
+ * unused inputs may be serialized as empty strings,
+ * null values, or empty localized objects.
+ *
+ * Only empty, inapplicable fields are removed.
+ * Meaningful invalid data remains subject to strict
+ * Zod validation and causes the build to fail.
+ */
+function normalizeGalleryItem(value: unknown): unknown {
+    if (
+        typeof value !== "object" ||
+        value === null ||
+        Array.isArray(value)
+    ) {
+        return value;
+    }
+
+    const item: Record<string, unknown> = { ...value };
+
+    const isEmpty = (field: unknown): boolean => {
+        if (field === undefined || field === null || field === "") {
+            return true;
+        }
+
+        if (
+            typeof field === "object" &&
+            !Array.isArray(field) &&
+            field !== null
+        ) {
+            return Object.values(field).every(
+                (part) =>
+                    part === undefined ||
+                    part === null ||
+                    part === "",
+            );
+        }
+
+        return false;
+    };
+
+    // Description is optional for every gallery entry.
+    if (isEmpty(item.description)) {
+        delete item.description;
+    }
+
+    /*
+     * Parent dogs must not have a puppy period.
+     * Remove only an empty value; a meaningful value
+     * is still rejected by the gallery schema.
+     */
+    if (
+        item.category !== "puppy" &&
+        isEmpty(item.puppyPeriod)
+    ) {
+        delete item.puppyPeriod;
+    }
+
+    if (item.type === "video") {
+        /*
+         * Empty photo fields are normal when the owner
+         * selects "Vidéo YouTube" in Pages CMS.
+         */
+        if (isEmpty(item.image)) {
+            delete item.image;
+        }
+
+        if (isEmpty(item.alt)) {
+            delete item.alt;
+        }
+    }
+
+    if (item.type === "photo") {
+        // Empty video URLs are normal for photographs.
+        if (isEmpty(item.videoUrl)) {
+            delete item.videoUrl;
+        }
+    }
+
+    return item;
+}
+
+/**
+ * Validate gallery data after normalizing optional
+ * fields produced by the Pages CMS editor.
+ *
+ * Structural errors, invalid media links, missing
+ * required content and duplicate IDs still fail.
  */
 export function validateGallery(data: unknown): GalleryItem[] {
-    return gallerySchema.parse(data);
+    const normalizedData = Array.isArray(data)
+        ? data.map(normalizeGalleryItem)
+        : data;
+
+    return gallerySchema.parse(normalizedData);
 }

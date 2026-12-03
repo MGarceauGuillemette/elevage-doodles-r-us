@@ -121,4 +121,6 @@ describe("Puppy content validation", () => {
         expect(() => validatePuppies({})).toThrow();
         expect(() => validatePuppies("invalid")).toThrow();
     });
+
+
 });

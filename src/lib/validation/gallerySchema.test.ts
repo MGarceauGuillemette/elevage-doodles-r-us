@@ -169,4 +169,63 @@ describe("YouTube URL validation", () => {
     ])("rejects unsupported URL: %s", (url) => {
         expect(isSupportedYouTubeUrl(url)).toBe(false);
     });
+
+    it("normalizes empty photo fields on a video", () => {
+        const cmsVideo = {
+            ...validVideo,
+            image: "",
+            alt: {
+                fr: "",
+                en: "",
+            },
+        };
+
+        const result = validateGallery([cmsVideo]);
+
+        expect(result[0]).not.toHaveProperty("image");
+        expect(result[0]).not.toHaveProperty("alt");
+    });
+
+    it("normalizes an empty puppy period on a parent dog", () => {
+        const cmsVideo = {
+            ...validVideo,
+            puppyPeriod: "",
+        };
+
+        const result = validateGallery([cmsVideo]);
+
+        expect(result[0]).not.toHaveProperty("puppyPeriod");
+    });
+
+    it("normalizes an empty video URL on a photograph", () => {
+        const cmsPhoto = {
+            ...validPhoto,
+            videoUrl: "",
+        };
+
+        const result = validateGallery([cmsPhoto]);
+
+        expect(result[0]).not.toHaveProperty("videoUrl");
+    });
+
+    it("rejects meaningful photo fields on a video", () => {
+        const invalidVideo = {
+            ...validVideo,
+            alt: {
+                fr: "Description inattendue",
+                en: "Unexpected description",
+            },
+        };
+
+        expect(() => validateGallery([invalidVideo])).toThrow();
+    });
+
+    it("rejects a puppy period assigned to a parent dog", () => {
+        const invalidParent = {
+            ...validVideo,
+            puppyPeriod: "former",
+        };
+
+        expect(() => validateGallery([invalidParent])).toThrow();
+    });
 });
