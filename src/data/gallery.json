@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "c27a86b1-9417-4777-9019-8584ee74951f",
+    "type": "photo",
+    "category": "mother",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "titre fr 1",
+      "en": "en title 1"
+    },
+    "description": {
+      "fr": "desc fr 1",
+      "en": "en desc 1"
+    },
+    "image": "/images/gallery/chiot-test-2.jpg",
+    "alt": {
+      "fr": "alt fr 1",
+      "en": "en alt 1"
+    },
+    "published": true,
+    "order": 2
+  },
+  {
+    "id": "fe69e740-8372-4686-af84-2f63a49eeab4",
+    "type": "video",
+    "category": "puppy",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "titre fr 2",
+      "en": "en fr 2"
+    },
+    "description": {
+      "fr": "desc fr 2",
+      "en": "en desc 2"
+    },
+    "alt": {
+      "fr": "alt fr 2",
+      "en": "en alt 2"
+    },
+    "videoUrl": "https://www.youtube.com/watch?v=p_zPoTaFS2Y",
+    "published": true,
+    "order": 0
+  }
+]
