@@ -269,18 +269,23 @@ content:
           media: gallery
           extensions: [ jpg, jpeg, png, webp, avif ]
 
+      # Alternative text is required for photographs.
+      # Videos do not use this field; normalization
+      # removes unused photo metadata from video entries.
       - name: alt
         label: Description accessible de la photographie
         type: object
-        description: "Pour les photos : décrire ce qui est visible."
+        description: "Pour les photos : décrire ce qui est visible en français et en anglais."
         fields:
           - name: fr
             label: Texte alternatif français
             type: string
+            required: true
 
           - name: en
             label: English alternative text
             type: string
+            required: true
 
       # Used only when Type de média is Vidéo YouTube.
       - name: videoUrl
