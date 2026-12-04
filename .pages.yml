@@ -16,6 +16,18 @@ media:
     rename: safe
     extensions: [jpg, jpeg, png, webp]
 
+  - name: guardian-family
+    label: Photos des familles d'accueil
+    input: public/images/guardian-family
+    output: /images/guardian-family
+    rename: safe
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+
   - name: gallery
     label: Photos de la galerie
     input: public/images/gallery
@@ -308,3 +320,87 @@ content:
         options:
           min: 0
         description: "0 apparaît avant 1, puis 2, etc."
+
+
+  # Bilingual guardian-family page.
+  # The owner can maintain program information and
+  # up to three approved photographs in one editor.
+  - name: guardian-family
+    label: Famille d'accueil
+    type: file
+    path: src/data/guardianFamily.json
+    format: json
+    operations:
+      create: false
+      delete: false
+
+    fields:
+      - name: published
+        label: Contenu du programme approuvé
+        type: boolean
+        default: false
+        description: >
+          Activer seulement après avoir rempli
+          et approuvé les deux versions du texte.
+
+      - name: fr
+        label: Version française
+        type: object
+        required: true
+        fields:
+          - name: introduction
+            label: Introduction
+            type: text
+            description: >
+              Présentation du programme de famille
+              d'accueil.
+
+          - name: process
+            label: Fonctionnement du programme
+            type: text
+            description: >
+              Décrire les étapes, conditions et
+              responsabilités approuvées par l'élevage.
+
+      - name: en
+        label: English version
+        type: object
+        required: true
+        fields:
+          - name: introduction
+            label: Introduction
+            type: text
+
+          - name: process
+            label: How the program works
+            type: text
+
+      - name: photos
+        label: Photos des familles d'accueil
+        type: object
+        list: true
+        description: >
+          Maximum trois photos autorisées.
+          Laisser vide si aucune photo n'est disponible.
+        fields:
+          - name: image
+            label: Photographie
+            type: image
+            required: true
+            options:
+              media: guardian-family
+
+          - name: alt
+            label: Description accessible de la photo
+            type: object
+            required: true
+            fields:
+              - name: fr
+                label: Description française
+                type: string
+                required: true
+
+              - name: en
+                label: English description
+                type: string
+                required: true
