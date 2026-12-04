@@ -6,17 +6,22 @@
 # Public business content only. Customer information and
 # private adoption records must never be stored here.
 
-# Images are uploaded to Astro's public directory.
-# The output path matches URLs used by PuppyCard.
+# Separate media libraries keep availability photos
+# independent from historical gallery photographs.
 media:
-  input: public/images/puppies
-  output: /images/puppies
-  rename: safe
-  extensions:
-    - jpg
-    - jpeg
-    - png
-    - webp
+  - name: puppies
+    label: Photos des chiots disponibles
+    input: public/images/puppies
+    output: /images/puppies
+    rename: safe
+    extensions: [jpg, jpeg, png, webp]
+
+  - name: gallery
+    label: Photos de la galerie
+    input: public/images/gallery
+    output: /images/gallery
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, avif]
 
 content:
   # Manage all puppies in our existing JSON array.
@@ -77,11 +82,8 @@ content:
         type: image
         description: Photo autorisée par l'élevage.
         options:
-          extensions:
-            - jpg
-            - jpeg
-            - png
-            - webp
+          media: puppies
+          extensions: [ jpg, jpeg, png, webp ]
 
       # Alternative text makes photographs accessible
       # to visitors using assistive technology.
@@ -167,3 +169,142 @@ content:
             label: Our story
             type: text
             required: true
+
+
+  # Gallery entries are stored in one JSON array.
+  # Photos and videos share common metadata, while
+  # media-specific fields are validated by Zod.
+  - name: gallery
+    label: Galerie photos et vidéos
+    type: file
+    path: src/data/gallery.json
+    format: json
+    list: true
+
+    # Prevent accidental removal of the JSON file itself.
+    # Individual gallery entries remain editable.
+    operations:
+      create: false
+      delete: false
+
+    fields:
+      # Pages CMS generates a stable identifier.
+      - name: id
+        label: Identifiant
+        type: uuid
+        required: true
+
+      - name: type
+        label: Type de média
+        type: select
+        required: true
+        default: photo
+        options:
+          values:
+            - value: photo
+              label: Photo
+            - value: video
+              label: Vidéo YouTube
+
+      - name: category
+        label: Catégorie
+        type: select
+        required: true
+        default: puppy
+        options:
+          values:
+            - value: puppy
+              label: Chiot
+            - value: mother
+              label: Maman
+            - value: father
+              label: Papa
+
+      # Only select this for entries categorized as puppies.
+      - name: puppyPeriod
+        label: Période du chiot
+        type: select
+        description: "Chiots seulement : laisser vide pour les parents."
+        options:
+          values:
+            - value: current
+              label: Chiot actuel
+            - value: former
+              label: Ancien chiot
+
+      # Both translations are required for all entries.
+      - name: title
+        label: Titre de la publication
+        type: object
+        required: true
+        fields:
+          - name: fr
+            label: Titre français
+            type: string
+            required: true
+
+          - name: en
+            label: English title
+            type: string
+            required: true
+
+      - name: description
+        label: Description de la publication
+        type: object
+        fields:
+          - name: fr
+            label: Description française
+            type: text
+
+          - name: en
+            label: English description
+            type: text
+
+      # Used only when Type de média is Photo.
+      - name: image
+        label: Photographie
+        type: image
+        description: "Pour les photos seulement."
+        options:
+          media: gallery
+          extensions: [ jpg, jpeg, png, webp, avif ]
+
+      # Alternative text is required for photographs.
+      # Videos do not use this field; normalization
+      # removes unused photo metadata from video entries.
+      - name: alt
+        label: Description accessible de la photographie
+        type: object
+        description: "Pour les photos : décrire ce qui est visible en français et en anglais."
+        fields:
+          - name: fr
+            label: Texte alternatif français
+            type: string
+            required: true
+
+          - name: en
+            label: English alternative text
+            type: string
+            required: true
+
+      # Used only when Type de média is Vidéo YouTube.
+      - name: videoUrl
+        label: Lien de la vidéo YouTube
+        type: string
+        description: "Pour les vidéos seulement. Coller le lien HTTPS."
+
+      # Entries are hidden from the website by default.
+      - name: published
+        label: Afficher dans la galerie
+        type: boolean
+        required: true
+        default: false
+
+      - name: order
+        label: Ordre d'affichage
+        type: number
+        required: true
+        default: 0
+        options:
+          min: 0
+        description: "0 apparaît avant 1, puis 2, etc."

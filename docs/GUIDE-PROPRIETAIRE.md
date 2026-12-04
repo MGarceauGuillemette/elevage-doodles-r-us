@@ -58,6 +58,43 @@ Utiliser des photos nettes, bien éclairées et dont la publication est autoris�
 
 Les modifications seront prises en compte lors du prochain déploiement réussi du site.
 
+## Gérer la galerie photos et vidéos
+
+La galerie permet de présenter des photos et des vidéos de nos Goldendoodles, notamment les chiots actuels, les anciens chiots et les chiens reproducteurs.
+
+### Ajouter une photo
+
+1. Ouvrez **Pages CMS**, puis sélectionnez **Galerie photos et vidéos**.
+2. Ajoutez une nouvelle entrée.
+3. Choisissez **Photo** comme type de média.
+4. Sélectionnez la catégorie : **Chiot**, **Maman** ou **Papa**.
+5. Remplissez le titre en français et en anglais.
+6. Téléversez une photographie dans la bibliothèque **Photos de la galerie**.
+7. Ajoutez une courte description de la photographie en français et en anglais pour l'accessibilité.
+8. Définissez l'ordre d'affichage.
+9. Activez **Afficher dans la galerie** seulement lorsque le contenu est prêt à être publié.
+10. Enregistrez les modifications.
+
+### Ajouter une vidéo
+
+1. Téléversez la vidéo sur le compte YouTube autorisé de l'élevage.
+2. Copiez le lien HTTPS de la vidéo.
+3. Dans Pages CMS, ajoutez une entrée de type **Vidéo YouTube**.
+4. Sélectionnez la catégorie du chien et remplissez les titres bilingues.
+5. Collez le lien YouTube dans le champ prévu à cet effet.
+6. Définissez l'ordre d'affichage et l'état de publication.
+7. Enregistrez.
+
+### Conseils importants
+
+- Utilisez uniquement les photos et vidéos autorisées par l'élevage.
+- Ne publiez pas de renseignements privés concernant les familles adoptantes.
+- Évitez de téléverser des photographies contenant des informations personnelles visibles.
+- Privilégiez des photos nettes et des fichiers WebP ou JPEG de taille raisonnable.
+- Pour retirer temporairement une publication, désactivez **Afficher dans la galerie**, sans supprimer son contenu.
+
+**Note :** La galerie sera visible sur le site une fois que sa nouvelle page aura été développée et déployée.
+
 ## Bonnes pratiques
 
 - Vérifier les renseignements avant leur publication.

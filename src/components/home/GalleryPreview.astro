@@ -1,0 +1,234 @@
+---
+import galleryData from "../../data/gallery.json";
+
+import type {SiteLanguage} from "../../i18n/home";
+import type {GalleryItem} from "../../types/gallery";
+
+import {getVisibleGalleryItems} from "../../lib/gallery";
+import {getPageUrl} from "../../lib/routes";
+import {validateGallery} from "../../lib/validation/gallerySchema";
+
+/**
+ * Lightweight homepage preview.
+ *
+ * Shows a maximum of three published gallery entries
+ * and links to the complete gallery.
+ *
+ * No client-side JavaScript or video embeds are needed.
+ */
+interface Props {
+    lang: SiteLanguage;
+}
+
+const {lang} = Astro.props;
+
+const labels = {
+    fr: {
+        eyebrow: "De beaux souvenirs",
+        heading: "Notre galerie",
+        description:
+            "Découvrez quelques moments précieux avec " +
+            "nos Goldendoodles, petits et grands.",
+        puppies: "Chiots",
+        mothers: "Mamans",
+        fathers: "Papas",
+        video: "Vidéo",
+        seeGallery: "Voir toute la galerie",
+        empty:
+            "Nos photos et vidéos seront bientôt disponibles.",
+    },
+
+    en: {
+        eyebrow: "Beautiful memories",
+        heading: "Our gallery",
+        description:
+            "Explore special moments with our Goldendoodles, " +
+            "young and grown.",
+        puppies: "Puppies",
+        mothers: "Mothers",
+        fathers: "Fathers",
+        video: "Video",
+        seeGallery: "View the full gallery",
+        empty:
+            "Our photos and videos will be available soon.",
+    },
+} as const;
+
+const t = labels[lang];
+
+const categoryLabels = {
+    puppy: t.puppies,
+    mother: t.mothers,
+    father: t.fathers,
+};
+
+/**
+ * Keep the owner's display order and take three entries.
+ * The photo-first selection avoids filling the homepage
+ * with video cards that have no local thumbnail.
+ */
+const publishedItems = getVisibleGalleryItems(
+    validateGallery(galleryData),
+);
+
+const previewItems: GalleryItem[] = [
+    ...publishedItems.filter((item) => item.type === "photo"),
+    ...publishedItems.filter((item) => item.type === "video"),
+].slice(0, 3);
+
+const galleryUrl = getPageUrl("gallery", lang);
+---
+
+<section
+        aria-labelledby="home-gallery-heading"
+        class="bg-linen px-5 py-16 sm:px-6 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl">
+        <!-- Section introduction -->
+        <div class="mx-auto max-w-3xl text-center">
+            <p class="font-bold tracking-wide text-wood">
+                {t.eyebrow}
+            </p>
+
+            <h2
+                    id="home-gallery-heading"
+                    class="mt-4 font-heading text-4xl
+               font-bold text-espresso sm:text-5xl"
+            >
+                {t.heading}
+            </h2>
+
+            <div
+                    class="my-6 flex items-center justify-center
+               gap-4 text-wood"
+                    aria-hidden="true"
+            >
+                <span class="h-px w-14 bg-wood/40"></span>
+                <span>♡</span>
+                <span class="h-px w-14 bg-wood/40"></span>
+            </div>
+
+            <p class="text-lg leading-relaxed text-muted">
+                {t.description}
+            </p>
+        </div>
+
+        {
+            previewItems.length > 0 ? (
+                    <div
+                            class="mx-auto mt-12 grid max-w-6xl gap-7
+                 sm:grid-cols-2 lg:grid-cols-3"
+                    >
+                        {previewItems.map((item) => (
+                            /*
+                             * Let the link's accessible name come from
+                             * its visible content.
+                             *
+                             * Avoid aria-label here because it would override
+                             * the title, category, and description.
+                             */
+                                <a
+                                        href={galleryUrl}
+                                        class="group block border border-wood/25
+             bg-kraft p-3 shadow-rustic
+             transition-shadow hover:shadow-lg"
+                                >
+                                    <div
+                                            class="border border-wood/20 bg-linen p-2"
+                                    >
+                                        {item.type === "photo" ? (
+                                                <img
+                                                        src={item.image}
+                                                        alt={item.alt[lang]}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        width="600"
+                                                        height="750"
+                                                        class="aspect-[4/5] w-full object-cover"
+                                                />
+                                        ) : (
+                                            /*
+                                             * Video previews use a local styled tile.
+                                             * We do not contact YouTube on the homepage.
+                                             */
+                                                <div
+                                                        class="flex aspect-[4/5] flex-col
+                           items-center justify-center
+                           gap-4 bg-forest p-5
+                           text-center text-white"
+                                                >
+                    <span
+                            aria-hidden="true"
+                            class="text-5xl"
+                    >
+                      ▶
+                    </span>
+
+                                                    <span class="font-bold">
+                      {t.video}
+                    </span>
+                                                </div>
+                                        )}
+                                    </div>
+
+                                    <div class="px-3 py-5 text-center">
+                                        <p class="text-sm font-bold text-wood">
+                                            {categoryLabels[item.category]}
+                                            {item.type === "video" && ` • ${t.video}`}
+                                        </p>
+
+                                        <h3
+                                                class="mt-2 font-heading text-xl
+                         font-bold text-espresso
+                         group-hover:underline"
+                                        >
+                                            {item.title[lang]}
+                                        </h3>
+
+                                        {item.description?.[lang] && (
+                                                <p
+                                                        class="mt-3 line-clamp-2
+                           leading-relaxed text-muted"
+                                                >
+                                                    {item.description[lang]}
+                                                </p>
+                                        )}
+                                    </div>
+                                </a>
+                        ))}
+                    </div>
+            ) : (
+                    <div
+                            class="mx-auto mt-10 max-w-xl
+                 border border-wood/25 bg-kraft
+                 p-3 shadow-rustic"
+                    >
+                        <p
+                                class="bg-cream px-6 py-9
+                   text-center text-muted"
+                        >
+                            {t.empty}
+                        </p>
+                    </div>
+            )
+        }
+
+        <!--
+          Always provide a route to the complete gallery,
+          including when no content has been published.
+        -->
+        <div class="mt-10 text-center">
+            <a
+                    href={galleryUrl}
+                    class="inline-flex min-h-11 items-center
+               justify-center rounded-xl
+               bg-wood px-6 py-3 font-bold
+               text-white transition-colors
+               hover:bg-espresso"
+            >
+                {t.seeGallery}
+                <span aria-hidden="true"> &nbsp;→</span>
+            </a>
+        </div>
+    </div>
+</section>

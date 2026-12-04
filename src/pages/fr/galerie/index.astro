@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GalleryGrid from "../../../components/gallery/GalleryGrid.astro";
+
+/**
+ * French gallery page.
+ *
+ * Uses the validated, CMS-backed gallery component.
+ * Media and descriptions remain managed through Pages CMS.
+ */
+const title = "Galerie photos et vidéos";
+const description =
+    "Découvrez les photos et vidéos de nos Goldendoodles, " +
+    "des chiots actuels et anciens, et de leurs parents.";
+---
+
+<BaseLayout
+        title={title}
+        description={description}
+        lang="fr"
+>
+    <main id="main-content">
+        <GalleryGrid lang="fr" fullPage />
+    </main>
+</BaseLayout>
