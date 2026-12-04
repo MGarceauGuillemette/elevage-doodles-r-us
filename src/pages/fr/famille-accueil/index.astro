@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+import GuardianFamilyPage from "../../../components/guardian/GuardianFamilyPage.astro";
+
+/**
+ * French guardian-family page.
+ *
+ * The shared component renders owner-approved
+ * program content or the development draft state.
+ */
+const title = "Devenir famille d'accueil";
+
+const description =
+    "Découvrez notre page consacrée au programme " +
+    "de famille d'accueil de Doodles R Us.";
+---
+
+<BaseLayout
+        title={title}
+        description={description}
+        lang="fr"
+>
+    <main id="main-content">
+        <GuardianFamilyPage lang="fr" />
+    </main>
+</BaseLayout>

@@ -30,6 +30,7 @@ const labels = {
         home: "Accueil",
         about: "À propos",
         puppies: "Nos chiots",
+        guardianFamily: "Famille d'accueil",
         gallery: "Galerie",
         contact: "Nous contacter",
         menu: "Menu",
@@ -42,6 +43,7 @@ const labels = {
         home: "Home",
         about: "About us",
         puppies: "Our puppies",
+        guardianFamily: "Guardian family",
         gallery: "Gallery",
         contact: "Contact us",
         menu: "Menu",
@@ -79,6 +81,11 @@ const navigation: {
         id: "puppies",
         label: t.puppies,
         href: getPageUrl("puppies", lang),
+    },
+    {
+        id: "guardianFamily",
+        label: t.guardianFamily,
+        href: getPageUrl("guardianFamily", lang),
     },
     {
         id: "gallery",
@@ -154,7 +161,7 @@ const languageUrl = getPageUrl(
         <!-- Desktop navigation -->
         <nav
                 aria-label={t.navigation}
-                class="hidden items-center gap-5 lg:flex xl:gap-7"
+                class="hidden items-center gap-4 xl:flex xl:gap-5"
         >
             {
                 navigation.map((item) => (
@@ -207,7 +214,7 @@ const languageUrl = getPageUrl(
           Native <details> supports Enter/Space activation
           and exposes the disclosure state to assistive tools.
         -->
-        <details class="group relative lg:hidden">
+        <details class="group relative xl:hidden">
             <summary
                     class="flex min-h-11 cursor-pointer list-none
                items-center gap-2 rounded-xl

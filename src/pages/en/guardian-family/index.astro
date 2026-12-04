@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+import GuardianFamilyPage from "../../../components/guardian/GuardianFamilyPage.astro";
+
+/**
+ * English guardian-family page.
+ *
+ * Reuses the same validated CMS data and rustic
+ * components as the French page.
+ */
+const title = "Become a guardian family";
+
+const description =
+    "Learn about the Doodles R Us guardian family " +
+    "program and how to get in touch.";
+---
+
+<BaseLayout
+        title={title}
+        description={description}
+        lang="en"
+>
+    <main id="main-content">
+        <GuardianFamilyPage lang="en" />
+    </main>
+</BaseLayout>

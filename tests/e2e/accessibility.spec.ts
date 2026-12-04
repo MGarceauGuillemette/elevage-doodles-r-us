@@ -15,6 +15,10 @@ const routes = [
     "/en/puppies/",
     "/fr/a-propos/",
     "/en/about/",
+    "/fr/galerie/",
+    "/en/gallery/",
+    "/fr/famille-accueil/",
+    "/en/guardian-family/",
     "/fr/contact/",
     "/en/contact/",
 ] as const;

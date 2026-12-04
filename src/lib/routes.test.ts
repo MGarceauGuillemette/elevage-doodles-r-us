@@ -89,4 +89,34 @@ describe("Bilingual route utilities", () => {
             "gallery",
         );
     });
+
+    it("uses localized guardian-family page names", () => {
+        expect(getPageUrl("guardianFamily", "fr")).toBe(
+            "/fr/famille-accueil/",
+        );
+
+        expect(getPageUrl("guardianFamily", "en")).toBe(
+            "/en/guardian-family/",
+        );
+    });
+
+    it("recognizes guardian-family pages", () => {
+        expect(getPageFromPath("/fr/famille-accueil/")).toBe(
+            "guardianFamily",
+        );
+
+        expect(getPageFromPath("/en/guardian-family/")).toBe(
+            "guardianFamily",
+        );
+    });
+
+    it("recognizes guardian-family paths without trailing slashes", () => {
+        expect(getPageFromPath("/fr/famille-accueil")).toBe(
+            "guardianFamily",
+        );
+
+        expect(getPageFromPath("/en/guardian-family")).toBe(
+            "guardianFamily",
+        );
+    });
 });

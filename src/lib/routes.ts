@@ -15,6 +15,7 @@ export type PageId =
     | "puppies"
     | "about"
     | "gallery"
+    | "guardianFamily"
     | "contact";
 
 export const routes: Record<
@@ -39,6 +40,11 @@ export const routes: Record<
     gallery: {
         fr: "/fr/galerie/",
         en: "/en/gallery/",
+    },
+
+    guardianFamily: {
+        fr: "/fr/famille-accueil/",
+        en: "/en/guardian-family/",
     },
 
     contact: {
