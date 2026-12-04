@@ -39,6 +39,108 @@
     },
     "videoUrl": "https://www.youtube.com/watch?v=p_zPoTaFS2Y",
     "published": true,
+    "order": 99
+  },
+  {
+    "id": "68a0dda5-f081-42d1-8084-54d49e0dc804",
+    "type": "photo",
+    "category": "father",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "titre fr 3",
+      "en": "en title 3"
+    },
+    "description": {
+      "fr": "desc fr 3",
+      "en": "en desc 3"
+    },
+    "image": "/images/gallery/chiot-test-1.jpg",
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "9273e416-1051-461d-8725-4896ea32e474",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "titre fr 4",
+      "en": "en title 4"
+    },
+    "description": {
+      "fr": "desc fr 4",
+      "en": "en desc 4"
+    },
+    "image": "/images/gallery/chiot-test-3.jpg",
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "0483125e-b665-4ab0-b1ac-900b19d35197",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "titre fr 5",
+      "en": "en title 5"
+    },
+    "description": {
+      "fr": "desc fr 5",
+      "en": "en desc 5"
+    },
+    "image": "/images/gallery/chiot-test-5.jpg",
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "9d730ed9-8279-4991-9d68-4a17108538f5",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "titre fr 6",
+      "en": "en title 6"
+    },
+    "description": {
+      "fr": "desc fr 6",
+      "en": "en desc 6"
+    },
+    "image": "/images/gallery/chiot-test-6.jpeg",
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "0a41e011-b9bc-4ef2-9cbe-62bea402db18",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "titre fr 7",
+      "en": "en title 7"
+    },
+    "description": {
+      "fr": "desc fr 7",
+      "en": "en desc 7"
+    },
+    "image": "/images/gallery/chiot-test-7.jpeg",
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "747543e6-8ea3-4453-9167-e8aab05e89d0",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "titre fr 8",
+      "en": "en title 8"
+    },
+    "description": {
+      "fr": "desc fr 8",
+      "en": "en desc 8"
+    },
+    "image": "/images/gallery/chiot-test-8.jpg",
+    "published": true,
     "order": 0
   }
 ]
