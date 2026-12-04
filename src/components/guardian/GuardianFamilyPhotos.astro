@@ -1,0 +1,86 @@
+---
+import type {
+    GuardianFamilyContent,
+} from "../../lib/validation/guardianFamilySchema";
+
+import type {
+    GuardianFamilyLanguage,
+} from "../../lib/guardianFamily";
+
+interface Props {
+    lang: GuardianFamilyLanguage;
+    photos: GuardianFamilyContent["photos"];
+}
+
+const { lang, photos } = Astro.props;
+
+const labels = {
+    fr: {
+        heading: "Nos familles d'accueil",
+        description:
+            "Quelques beaux moments partagés avec nos familles.",
+    },
+    en: {
+        heading: "Our guardian families",
+        description:
+            "A few special moments shared with our families.",
+    },
+} as const;
+
+const t = labels[lang];
+---
+
+{
+    photos.length > 0 && (
+    <section
+            aria-labelledby="guardian-photos-heading"
+            class="bg-cream px-5 py-16 sm:px-6 lg:py-20"
+    >
+        <div class="mx-auto max-w-6xl">
+            <div class="mx-auto max-w-3xl text-center">
+                <h2
+                        id="guardian-photos-heading"
+                        class="font-heading text-3xl font-bold
+                   text-espresso sm:text-4xl"
+                >
+                    {t.heading}
+                </h2>
+
+                <p class="mt-4 text-lg leading-relaxed text-muted">
+                    {t.description}
+                </p>
+            </div>
+
+            <div
+                    class:list={[
+                        "mx-auto mt-10 grid max-w-5xl gap-6",
+                        photos.length === 1
+                            ? "max-w-md grid-cols-1"
+                            : photos.length === 2
+                                ? "sm:grid-cols-2"
+                                : "sm:grid-cols-2 lg:grid-cols-3",
+                    ]}
+            >
+                {photos.map((photo) => (
+                        <figure
+                                class="border border-wood/25 bg-kraft
+                     p-3 shadow-rustic"
+                        >
+                            <div class="border border-wood/20 bg-linen p-2">
+                                <img
+                                        src={photo.image}
+                                        alt={photo.alt[lang]}
+                                        width="600"
+                                        height="750"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="aspect-[4/5] w-full object-cover"
+                                />
+                            </div>
+                        </figure>
+                ))}
+            </div>
+        </div>
+    </section>
+        )
+    }

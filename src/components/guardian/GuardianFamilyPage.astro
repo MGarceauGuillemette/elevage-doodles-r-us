@@ -1,0 +1,214 @@
+---
+import guardianFamilyData from "../../data/guardianFamily.json";
+
+import { business } from "../../data/business";
+
+import {
+    validateGuardianFamilyContent,
+} from "../../lib/validation/guardianFamilySchema";
+
+import {
+    getGuardianFamilyMailto,
+    type GuardianFamilyLanguage,
+} from "../../lib/guardianFamily";
+
+import PageIntro from "../ui/PageIntro.astro";
+import Button from "../ui/Button.astro";
+import GuardianFamilyPhotos from "./GuardianFamilyPhotos.astro";
+
+/**
+ * CMS-driven guardian-family page.
+ *
+ * Draft content is never presented as an active program.
+ * All public program details come from owner-approved data.
+ */
+interface Props {
+    lang: GuardianFamilyLanguage;
+}
+
+const { lang } = Astro.props;
+
+const content = validateGuardianFamilyContent(
+    guardianFamilyData,
+);
+
+const program = content[lang];
+
+const labels = {
+    fr: {
+        eyebrow: "Doodles R Us • Notre famille",
+        heading: "Devenir famille d'accueil",
+        processHeading: "Comment fonctionne le programme?",
+        draftHeading: "Informations à venir",
+        draftText:
+            "Les détails de notre programme de famille " +
+            "d'accueil seront présentés ici prochainement.",
+        contactHeading: "Vous souhaitez en savoir plus?",
+        contactDescription:
+            "Communiquez avec nous par courriel pour " +
+            "obtenir davantage d'informations.",
+        contactButton: "Nous envoyer un courriel",
+        emailPending:
+            "Nos coordonnées pour ce programme seront " +
+            "disponibles prochainement.",
+    },
+
+    en: {
+        eyebrow: "Doodles R Us • Our family",
+        heading: "Become a guardian family",
+        processHeading: "How does the program work?",
+        draftHeading: "Information coming soon",
+        draftText:
+            "Details about our guardian family " +
+            "program will be available soon.",
+        contactHeading: "Interested in learning more?",
+        contactDescription:
+            "Contact us by email to learn more " +
+            "about the program.",
+        contactButton: "Send us an email",
+        emailPending:
+            "Our contact details for this program " +
+            "will be available soon.",
+    },
+} as const;
+
+const t = labels[lang];
+
+const mailto = getGuardianFamilyMailto(
+    business.contact.email,
+    lang,
+);
+---
+
+<PageIntro
+        eyebrow={t.eyebrow}
+        heading={t.heading}
+        paragraphs={
+            content.published
+                ? [program.introduction]
+                : []
+        }
+/>
+
+{
+    content.published ? (
+    <>
+        <!-- Owner-approved program explanation -->
+        <section
+                aria-labelledby="guardian-process-heading"
+                class="bg-linen px-5 py-16 sm:px-6 lg:py-20"
+        >
+            <div class="mx-auto max-w-4xl">
+                <div
+                        class="border border-wood/25 bg-kraft
+                   p-3 shadow-rustic sm:p-4"
+                >
+                    <div
+                            class="border border-wood/20 bg-cream
+                     px-6 py-10 sm:px-10 sm:py-12"
+                    >
+                        <h2
+                                id="guardian-process-heading"
+                                class="font-heading text-3xl font-bold
+                       text-espresso sm:text-4xl"
+                        >
+                            {t.processHeading}
+                        </h2>
+
+                        <div
+                                class="mt-6 whitespace-pre-line
+                       text-lg leading-relaxed text-muted"
+                        >
+                            {program.process}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+          The photo section is omitted if the owner
+          has not yet supplied approved images.
+        -->
+        <GuardianFamilyPhotos
+                lang={lang}
+                photos={content.photos}
+        />
+
+        <!-- Program-specific inquiry CTA -->
+        <section
+                aria-labelledby="guardian-contact-heading"
+                class="bg-forest px-5 py-16 sm:px-6 lg:py-20"
+        >
+            <div
+                    class="mx-auto flex max-w-3xl flex-col
+                 items-center text-center"
+            >
+                <h2
+                        id="guardian-contact-heading"
+                        class="font-heading text-3xl font-bold
+                   text-white sm:text-4xl"
+                >
+                    {t.contactHeading}
+                </h2>
+
+                <p
+                        class="mt-5 text-lg leading-relaxed
+                   text-linen"
+                >
+                    {t.contactDescription}
+                </p>
+
+                {mailto ? (
+                        <div class="mt-8">
+                            <Button
+                                    href={mailto}
+                                    variant="secondary"
+                                    class="border-linen bg-linen text-forest
+                       hover:bg-kraft"
+                            >
+                                {t.contactButton}
+                            </Button>
+                        </div>
+                ) : (
+                        <p class="mt-8 font-bold text-linen">
+                            {t.emailPending}
+                        </p>
+                )}
+            </div>
+        </section>
+    </>
+        ) : (
+        /*
+         * Draft preview:
+         * Never reveal unfinished text or invite people
+         * into an unapproved program.
+         */
+    <section
+            aria-labelledby="guardian-draft-heading"
+            class="bg-linen px-5 py-16 sm:px-6 lg:py-20"
+    >
+        <div
+                class="mx-auto max-w-3xl border border-wood/25
+               bg-kraft p-3 shadow-rustic"
+        >
+            <div class="bg-cream px-6 py-12 text-center">
+                <h2
+                        id="guardian-draft-heading"
+                        class="font-heading text-3xl font-bold
+                   text-espresso"
+                >
+                    {t.draftHeading}
+                </h2>
+
+                <p
+                        class="mx-auto mt-5 max-w-2xl
+                   text-lg leading-relaxed text-muted"
+                >
+                    {t.draftText}
+                </p>
+            </div>
+        </div>
+    </section>
+        )
+    }
