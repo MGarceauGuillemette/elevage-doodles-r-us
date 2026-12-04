@@ -55,6 +55,10 @@
       "en": "en desc 3"
     },
     "image": "/images/gallery/chiot-test-1.jpg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   },
@@ -72,6 +76,10 @@
       "en": "en desc 4"
     },
     "image": "/images/gallery/chiot-test-3.jpg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   },
@@ -89,6 +97,10 @@
       "en": "en desc 5"
     },
     "image": "/images/gallery/chiot-test-5.jpg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   },
@@ -106,6 +118,10 @@
       "en": "en desc 6"
     },
     "image": "/images/gallery/chiot-test-6.jpeg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   },
@@ -123,6 +139,10 @@
       "en": "en desc 7"
     },
     "image": "/images/gallery/chiot-test-7.jpeg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   },
@@ -140,6 +160,10 @@
       "en": "en desc 8"
     },
     "image": "/images/gallery/chiot-test-8.jpg",
+    "alt": {
+      "fr": "alt text",
+      "en": "alt text"
+    },
     "published": true,
     "order": 0
   }
