@@ -1,1 +1,191 @@
-[]
+[
+  {
+    "id": "fe249876-fe13-4b0d-bddb-63ff1e92f5f3",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "Titre FR 1",
+      "en": "EN Title 1"
+    },
+    "description": {
+      "fr": "Description FR 1",
+      "en": "EN Description 1"
+    },
+    "image": "/images/gallery/chiot-test-1.jpg",
+    "alt": {
+      "fr": "Texte alt FR 1",
+      "en": "EN Alt text 1"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "8760f87b-6ec0-4997-9763-672f068e287d",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "Titre FR 2",
+      "en": "EN Title 2"
+    },
+    "description": {
+      "fr": "Desc FR 2",
+      "en": "EN Desc 2"
+    },
+    "image": "/images/gallery/chiot-test-2.jpg",
+    "alt": {
+      "fr": "Alt fr 2",
+      "en": "EN Alt 2"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "2846dc90-2d30-41ff-bd12-eed577bf4f87",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "Titre FR 3",
+      "en": "EN Title 3"
+    },
+    "description": {
+      "fr": "Desc FR 3",
+      "en": "EN Desc 3"
+    },
+    "image": "/images/gallery/chiot-test-3.jpg",
+    "alt": {
+      "fr": "Alt FR 3",
+      "en": "Alt EN 3"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "239d614a-9e88-45cb-9b0a-841707656a59",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "Titre FR 4",
+      "en": "EN Title 4"
+    },
+    "description": {
+      "fr": "Desc FR 4",
+      "en": "EN Desc 4"
+    },
+    "image": "/images/gallery/chiot-test-4.jpg",
+    "alt": {
+      "fr": "Alt FR 4",
+      "en": "Alt EN 4"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "1e6dfa17-396e-414c-a0a3-0f8e2d841792",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "Titre FR 5",
+      "en": "EN Title 5"
+    },
+    "description": {
+      "fr": "Desc FR 5",
+      "en": "EN Desc 5"
+    },
+    "image": "/images/gallery/chiot-test-5.jpg",
+    "alt": {
+      "fr": "Alt FR 5",
+      "en": "Alt EN 5"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "9a85516d-afd1-4949-9a8f-844968778f84",
+    "type": "photo",
+    "category": "puppy",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "Titre FR 6",
+      "en": "EN Title 6"
+    },
+    "description": {
+      "fr": "Desc FR 6",
+      "en": "EN Desc 6"
+    },
+    "image": "/images/gallery/chiot-test-6.jpeg",
+    "alt": {
+      "fr": "Alt FR 6",
+      "en": "Alt EN 6"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "c25f146b-5ca3-434c-8640-f3d1e996494b",
+    "type": "photo",
+    "category": "mother",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "Titre FR 7",
+      "en": "EN Title 7"
+    },
+    "description": {
+      "fr": "Desc FR 7",
+      "en": "EN Desc 7"
+    },
+    "image": "/images/gallery/chiot-test-7.jpeg",
+    "alt": {
+      "fr": "Alt FR 7",
+      "en": "Alt EN 7"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "ebd691ba-7ccd-4694-96a1-17d9d4278e35",
+    "type": "photo",
+    "category": "father",
+    "puppyPeriod": "current",
+    "title": {
+      "fr": "Titre FR 8",
+      "en": "EN Title 8"
+    },
+    "description": {
+      "fr": "Desc FR 8",
+      "en": "EN Desc 8"
+    },
+    "image": "/images/gallery/chiot-test-8.jpg",
+    "alt": {
+      "fr": "Alt FR 8",
+      "en": "Alt EN 8"
+    },
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "a30e973b-4f0c-4f6f-b3fb-56a622f84b0f",
+    "type": "photo",
+    "category": "mother",
+    "puppyPeriod": "former",
+    "title": {
+      "fr": "Titre video FR 9",
+      "en": "EN Video title 9"
+    },
+    "description": {
+      "fr": "Desc video FR 9",
+      "en": "EN Video desc 9"
+    },
+    "alt": {
+      "fr": "Alt FR 9",
+      "en": "Alt EN 9"
+    },
+    "videoUrl": "https://www.youtube.com/watch?v=OBkzjkndoJA",
+    "published": true,
+    "order": 0
+  }
+]
